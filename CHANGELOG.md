@@ -4,6 +4,20 @@ All notable changes to RK-Movies will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
+### Added
+- Latest movies with official YouTube trailer banners: King, Avengers: Doomsday
+  and Dune: Part Three (Now Showing); Jumanji: Open World, Mysaa, Golmaal 5 and
+  Love & War (Upcoming), each with a Watch Trailer button and YouTube link
+- Rotating hero banner for featured latest movies
+- Working search plus genre, language and rating filters
+- Trailer modal that plays the official trailer on the page
+
+### Changed
+- Daily movie-data updates run until Sunday 3 Jan 2027
+
+
 ### Planned
 - Movie search and genre filtering
 - Seat-selection validation on the booking page

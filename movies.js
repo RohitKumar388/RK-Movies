@@ -2,7 +2,115 @@
 // Movies Data (Hardcoded for Demo)
 // ============================================
 
-const moviesData = [
+
+// ============================================
+// Latest movies — updated 28 Dec 2026
+// Daily update process runs until Sunday 3 Jan 2027.
+// Banner/poster use the official YouTube trailer thumbnail;
+// trailer links point to the official studio channels.
+// ============================================
+const latestMovies = [
+    {
+        id: 'king-2026', title: 'King',
+        poster: 'https://i.ytimg.com/vi/ICA0FzFn1eE/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/ICA0FzFn1eE/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/ICA0FzFn1eE/maxresdefault.jpg',
+        rating: null, genres: ['Action', 'Thriller'], duration: 197, year: 2026,
+        language: ['Hindi', 'Tamil', 'Telugu'],
+        synopsis: 'In the world of King, everyone has a game to play. Shah Rukh Khan leads Siddharth Anand\u2019s action thriller about vengeance, with Suhana Khan in her theatrical debut.',
+        cast: ['Shah Rukh Khan', 'Suhana Khan', 'Deepika Padukone', 'Abhishek Bachchan'],
+        status: 'now-showing',
+        trailer: 'https://www.youtube.com/embed/ICA0FzFn1eE',
+        trailerUrl: 'https://www.youtube.com/watch?v=ICA0FzFn1eE',
+        releaseDate: '24 Dec 2026'
+    },
+    {
+        id: 'avengers-doomsday', title: 'Avengers: Doomsday',
+        poster: 'https://i.ytimg.com/vi/Wb8Tq_HD4E8/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/Wb8Tq_HD4E8/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/Wb8Tq_HD4E8/maxresdefault.jpg',
+        rating: null, genres: ['Action', 'Adventure', 'Sci-Fi'], duration: 150, year: 2026,
+        language: ['English', 'Hindi', 'Tamil', 'Telugu'],
+        synopsis: 'The Avengers, Fantastic Four and X-Men collide as Robert Downey Jr.\u2019s Doctor Doom threatens every world they have fought to save.',
+        cast: ['Robert Downey Jr.', 'Chris Evans', 'Chris Hemsworth', 'Pedro Pascal'],
+        status: 'now-showing',
+        trailer: 'https://www.youtube.com/embed/Wb8Tq_HD4E8',
+        trailerUrl: 'https://www.youtube.com/watch?v=Wb8Tq_HD4E8',
+        releaseDate: '17 Dec 2026'
+    },
+    {
+        id: 'dune-part-three', title: 'Dune: Part Three',
+        poster: 'https://i.ytimg.com/vi/uJqaGLmZpGo/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/uJqaGLmZpGo/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/uJqaGLmZpGo/maxresdefault.jpg',
+        rating: null, genres: ['Sci-Fi', 'Adventure', 'Drama'], duration: 150, year: 2026,
+        language: ['English', 'Hindi'],
+        synopsis: 'Nearly two decades after seizing the Imperium, Paul Atreides faces the reckoning of a galaxy-wide holy war in Denis Villeneuve\u2019s trilogy finale.',
+        cast: ['Timoth\u00e9e Chalamet', 'Zendaya', 'Jason Momoa', 'Robert Pattinson'],
+        status: 'now-showing',
+        trailer: 'https://www.youtube.com/embed/uJqaGLmZpGo',
+        trailerUrl: 'https://www.youtube.com/watch?v=uJqaGLmZpGo',
+        releaseDate: '18 Dec 2026'
+    },
+    {
+        id: 'jumanji-open-world', title: 'Jumanji: Open World',
+        poster: 'https://i.ytimg.com/vi/SLiWA0DIMQw/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/SLiWA0DIMQw/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/SLiWA0DIMQw/maxresdefault.jpg',
+        rating: null, genres: ['Adventure', 'Comedy', 'Action'], duration: 0, year: 2026,
+        language: ['English', 'Hindi'],
+        synopsis: 'The game escapes into the real world for one last, no-reset mission with Bravestone and the gang.',
+        cast: ['Dwayne Johnson', 'Kevin Hart', 'Jack Black', 'Karen Gillan'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/SLiWA0DIMQw',
+        trailerUrl: 'https://www.youtube.com/watch?v=SLiWA0DIMQw',
+        releaseDate: '31 Dec 2026'
+    },
+    {
+        id: 'mysaa', title: 'Mysaa',
+        poster: 'https://i.ytimg.com/vi/gEAcPM_d3kw/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/gEAcPM_d3kw/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/gEAcPM_d3kw/maxresdefault.jpg',
+        rating: null, genres: ['Action', 'Drama', 'Thriller'], duration: 0, year: 2027,
+        language: ['Hindi', 'Telugu', 'Tamil', 'Kannada', 'Malayalam'],
+        synopsis: 'Rashmika Mandanna plays a Gond tribal woman who will go to any length to find her missing father.',
+        cast: ['Rashmika Mandanna', 'Samuthirakani', 'Shiva Kandukuri'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/gEAcPM_d3kw',
+        trailerUrl: 'https://www.youtube.com/watch?v=gEAcPM_d3kw',
+        releaseDate: '1 Jan 2027'
+    },
+    {
+        id: 'golmaal-5', title: 'Golmaal 5',
+        poster: 'https://i.ytimg.com/vi/lb8FebGKTIg/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/lb8FebGKTIg/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/lb8FebGKTIg/maxresdefault.jpg',
+        rating: null, genres: ['Comedy', 'Action'], duration: 0, year: 2027,
+        language: ['Hindi'],
+        synopsis: 'Rohit Shetty\u2019s gang returns with Akshay Kumar joining the madness in a horror-comedy twist.',
+        cast: ['Ajay Devgn', 'Akshay Kumar', 'Arshad Warsi', 'Tusshar Kapoor', 'Kunal Kemmu'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/lb8FebGKTIg',
+        trailerUrl: 'https://www.youtube.com/watch?v=lb8FebGKTIg',
+        releaseDate: '8 Jan 2027'
+    },
+    {
+        id: 'love-and-war', title: 'Love & War',
+        poster: 'https://i.ytimg.com/vi/Tu2Akm0mWTM/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/Tu2Akm0mWTM/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/Tu2Akm0mWTM/maxresdefault.jpg',
+        rating: null, genres: ['Romance', 'Drama', 'War'], duration: 165, year: 2027,
+        language: ['Hindi', 'Tamil', 'Telugu'],
+        synopsis: 'Sanjay Leela Bhansali\u2019s epic saga of romance, friendship, betrayal and war with Ranbir Kapoor, Alia Bhatt and Vicky Kaushal.',
+        cast: ['Ranbir Kapoor', 'Alia Bhatt', 'Vicky Kaushal'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/Tu2Akm0mWTM',
+        trailerUrl: 'https://www.youtube.com/watch?v=Tu2Akm0mWTM',
+        releaseDate: '21 Jan 2027'
+    }
+];
+
+const moviesData = [...latestMovies, ...[
     {
         id: 'dark-knight',
         title: 'The Dark Knight',
@@ -83,7 +191,7 @@ const moviesData = [
         trailer: 'https://www.youtube.com/embed/aF08WVSvCok',
         releaseDate: '19 March 2026'
     }
-];
+]];
 
 const theatersData = [
     {

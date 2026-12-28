@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RK Movies - Book Your Tickets Online</title>
+    <meta name="description" content="RK Movies — latest movies, official trailers, banners and online ticket booking for Pune cinemas. Updated daily.">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="movies.js"></script>
@@ -60,14 +61,19 @@
         </div>
     </header>
 
-    <!-- Hero Section with Banner -->
-    <section class="hero">
-        <div class="hero-content">
-            <img src="https://github.com/user-attachments/assets/fdf407c8-acca-4612-930f-e1bf78c3fc55" class="popcorn" alt="" />
-
+    <!-- Hero Section: rotating latest-movie banner -->
+    <section class="hero hero-banner" id="heroBanner" aria-label="Featured movie">
+        <img class="hero-banner-img" id="heroBannerImg" src="" alt="">
+        <div class="hero-banner-overlay">
+            <p class="hero-kicker" id="heroKicker">Now Showing</p>
+            <h1 class="hero-title" id="heroTitle">RK Movies</h1>
+            <p class="hero-meta" id="heroMeta"></p>
+            <div class="hero-actions">
+                <button class="btn-primary" id="heroBookBtn">Book Now</button>
+                <button class="btn-secondary hero-trailer-btn" id="heroTrailerBtn"><i class="fas fa-play"></i> Watch Trailer</button>
+            </div>
+            <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured movies"></div>
         </div>
-
-
     </section>
 
     <!-- Location & Filters -->
@@ -85,15 +91,19 @@
                 <i class="fas fa-chevron-down dropdown-icon"></i>
             </div>
             <div class="filters">
+                <div class="filter-group filter-search">
+                    <label for="movieSearch">Search</label>
+                    <input type="search" id="movieSearch" class="filter-select" placeholder="Search latest movies..." aria-label="Search movies">
+                </div>
                 <div class="filter-group">
                     <label>Genre</label>
-                    <select class="filter-select">
-                        <option>All Genres</option>
-                        <option>Action</option>
-                        <option>Comedy</option>
-                        <option>Drama</option>
-                        <option>Thriller</option>
-                        <option>Horror</option>
+                    <select class="filter-select" id="genreFilter" aria-label="Filter by genre">
+                        <option value="">All Genres</option>
+                        <option value="Action">Action</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Thriller">Thriller</option>
+                        <option value="Horror">Horror</option>
                     </select>
                 </div>
                 <div class="filter-group">
@@ -106,21 +116,21 @@
                 </div>
                 <div class="filter-group">
                     <label>Language</label>
-                    <select class="filter-select">
-                        <option>All Languages</option>
-                        <option>Hindi</option>
-                        <option>English</option>
-                        <option>Marathi</option>
-                        <option>Tamil</option>
+                    <select class="filter-select" id="languageFilter" aria-label="Filter by language">
+                        <option value="">All Languages</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="English">English</option>
+                        <option value="Marathi">Marathi</option>
+                        <option value="Tamil">Tamil</option>
                     </select>
                 </div>
                 <div class="filter-group">
                     <label>Rating</label>
-                    <select class="filter-select">
-                        <option>All Ratings</option>
-                        <option>4+ Stars</option>
-                        <option>3+ Stars</option>
-                        <option>2+ Stars</option>
+                    <select class="filter-select" id="ratingFilter" aria-label="Filter by rating">
+                        <option value="0">All Ratings</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="3">3+ Stars</option>
+                        <option value="2">2+ Stars</option>
                     </select>
                 </div>
             </div>
@@ -182,6 +192,17 @@
         </div>
     </section>
 
+
+    <!-- Trailer modal -->
+    <div class="trailer-modal" id="trailerModal" hidden role="dialog" aria-modal="true" aria-label="Movie trailer">
+        <div class="trailer-modal-box">
+            <button class="trailer-close" id="trailerClose" aria-label="Close trailer">&times;</button>
+            <h3 id="trailerTitle"></h3>
+            <div class="trailer-frame-wrap"><iframe id="trailerFrame" title="Official trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+            <a id="trailerYoutubeLink" class="trailer-yt-link" href="#" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -216,64 +237,112 @@
 
     <script src="script.js"></script>
     <script>
-        // Load movies on page load
+        // RK Movies home — latest movies, rotating banner, search/filters, trailers.
+        // Updated daily until Sunday 3 Jan 2027.
+        let allMoviesCache = [];
+        let heroIndex = 0, heroTimer = null, heroMovies = [];
+
         document.addEventListener('DOMContentLoaded', async function () {
-            await loadNowShowingMovies();
-            await loadUpcomingMovies();
+            allMoviesCache = await getAllMovies();
+            heroMovies = allMoviesCache.filter(m => m.status === 'now-showing').slice(0, 4);
+            renderHero(0);
+            heroTimer = setInterval(() => renderHero((heroIndex + 1) % heroMovies.length), 6000);
+            renderSections();
+            ['movieSearch','genreFilter','languageFilter','ratingFilter'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', renderSections);
+            });
+            document.getElementById('trailerClose').addEventListener('click', closeTrailer);
+            document.getElementById('trailerModal').addEventListener('click', e => {
+                if (e.target.id === 'trailerModal') closeTrailer();
+            });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTrailer(); });
         });
 
-        async function loadNowShowingMovies() {
-            const container = document.getElementById('nowShowing');
-            const nowShowingMovies = await getNowShowingMovies();
-            const isAdmin = localStorage.getItem('isAdmin') === 'true';
-
-            container.innerHTML = nowShowingMovies.map(movie => `
-                <div class="movie-card">
-                    <div class="movie-poster">
-                        <img src="${movie.thumbnail}" alt="${movie.title}">
-                        <div class="rating-badge">${movie.rating}</div>
-                        ${isAdmin ? `
-                            <button class="delete-btn" onclick="event.stopPropagation(); deleteMovie('${movie.id}', '${movie.title}')" title="Remove Movie"><i class="fas fa-trash"></i></button>
-                            <button class="edit-btn" onclick="event.stopPropagation(); showEditModal('${movie.id}')" title="Edit Movie"><i class="fas fa-pen"></i></button>
-                        ` : ''}
-                        <div class="genre-tags">
-                            ${movie.genres.map(genre => `<span class="tag">${genre}</span>`).join('')}
-                        </div>
-                    </div>
-                    <div class="movie-info">
-                        <h3 class="movie-title">${movie.title}</h3>
-                        <p class="movie-duration">${movie.duration} min</p>
-                        <button class="btn-primary book-btn" onclick="bookMovie('${movie.id}')">Book Now</button>
-                    </div>
-                </div>
-            `).join('');
+        function renderHero(i) {
+            if (!heroMovies.length) return;
+            heroIndex = i;
+            const m = heroMovies[i];
+            const img = document.getElementById('heroBannerImg');
+            img.src = m.banner || m.poster; img.alt = m.title + ' banner';
+            document.getElementById('heroTitle').textContent = m.title;
+            document.getElementById('heroMeta').textContent =
+                [m.releaseDate, (m.genres||[]).join(' / '), (m.language||[]).join(', '),
+                 m.duration ? m.duration + ' min' : ''].filter(Boolean).join('  \u2022  ');
+            document.getElementById('heroBookBtn').onclick = () => bookMovie(m.id);
+            document.getElementById('heroTrailerBtn').onclick = () => openTrailer(m.id);
+            document.getElementById('heroDots').innerHTML = heroMovies.map((h, j) =>
+                `<button class="hero-dot${j===i?' active':''}" aria-label="Show ${h.title}" onclick="renderHero(${j})"></button>`).join('');
         }
 
-        async function loadUpcomingMovies() {
-            const container = document.getElementById('upcomingReleases');
-            const upcomingMovies = await getUpcomingMovies();
-            const isAdmin = localStorage.getItem('isAdmin') === 'true';
+        function currentFilters() {
+            return {
+                q: (document.getElementById('movieSearch')?.value || '').trim().toLowerCase(),
+                genre: document.getElementById('genreFilter')?.value || '',
+                lang: document.getElementById('languageFilter')?.value || '',
+                rating: parseFloat(document.getElementById('ratingFilter')?.value || '0')
+            };
+        }
 
-            container.innerHTML = upcomingMovies.map(movie => `
-                <div class="movie-card" onclick="window.location.href='movie-detail.html?movie=${movie.id}'">
-                    <div class="movie-poster">
-                        <img src="${movie.thumbnail}" alt="${movie.title}">
-                        <div class="rating-badge coming-soon">Coming Soon</div>
-                        ${isAdmin ? `
-                            <button class="delete-btn" onclick="event.stopPropagation(); deleteMovie('${movie.id}', '${movie.title}')" title="Remove Movie"><i class="fas fa-trash"></i></button>
-                            <button class="edit-btn" onclick="event.stopPropagation(); showEditModal('${movie.id}')" title="Edit Movie"><i class="fas fa-pen"></i></button>
-                        ` : ''}
-                        <div class="genre-tags">
-                            ${movie.genres.map(genre => `<span class="tag">${genre}</span>`).join('')}
-                        </div>
-                    </div>
-                    <div class="movie-info">
-                        <h3 class="movie-title">${movie.title}</h3>
-                        <p class="movie-duration">Releases: ${movie.releaseDate}</p>
-                        <button class="btn-secondary notify-btn" onclick="event.stopPropagation(); notifyMe('${movie.id}')">Notify Me</button>
+        function matches(m, f) {
+            if (f.q && !m.title.toLowerCase().includes(f.q)) return false;
+            if (f.genre && !(m.genres||[]).includes(f.genre)) return false;
+            if (f.lang && !(m.language||[]).includes(f.lang)) return false;
+            if (f.rating && !(m.rating && m.rating >= f.rating)) return false;
+            return true;
+        }
+
+        function cardHtml(m, upcoming) {
+            const badge = upcoming ? 'Coming Soon' : (m.rating ? '\u2605 ' + m.rating : 'New');
+            const meta = upcoming ? 'Releases: ' + m.releaseDate
+                : [m.duration ? m.duration + ' min' : '', (m.language||[]).slice(0,2).join(', ')].filter(Boolean).join(' \u2022 ');
+            return `<article class="movie-card">
+                <div class="movie-poster">
+                    <img src="${m.thumbnail}" alt="${m.title} poster" loading="lazy"
+                         onerror="this.onerror=null;this.src='rk.png'">
+                    <div class="rating-badge${upcoming?' coming-soon':''}">${badge}</div>
+                    <div class="genre-tags">${(m.genres||[]).map(g=>`<span class="tag">${g}</span>`).join('')}</div>
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">${m.title}</h3>
+                    <p class="movie-duration">${meta}</p>
+                    <div class="card-actions">
+                        ${upcoming
+                          ? `<button class="btn-secondary notify-btn" onclick="notifyMe('${m.id}')">Notify Me</button>`
+                          : `<button class="btn-primary book-btn" onclick="bookMovie('${m.id}')">Book Now</button>`}
+                        <button class="btn-secondary trailer-btn" onclick="openTrailer('${m.id}')"><i class="fas fa-play"></i> Trailer</button>
                     </div>
                 </div>
-            `).join('');
+            </article>`;
+        }
+
+        function renderSections() {
+            const f = currentFilters();
+            const now = allMoviesCache.filter(m => m.status === 'now-showing' && matches(m, f));
+            const up  = allMoviesCache.filter(m => m.status === 'upcoming' && matches(m, f));
+            document.getElementById('nowShowing').innerHTML =
+                now.length ? now.map(m => cardHtml(m, false)).join('')
+                           : '<p class="no-results">No movies match your search. Try another title, genre or language.</p>';
+            document.getElementById('upcomingReleases').innerHTML =
+                up.length ? up.map(m => cardHtml(m, true)).join('')
+                          : '<p class="no-results">No upcoming movies match your search.</p>';
+        }
+
+        async function openTrailer(movieId) {
+            const m = await getMovieById(movieId);
+            if (!m || !m.trailer) return;
+            document.getElementById('trailerTitle').textContent = m.title + ' — Official Trailer';
+            document.getElementById('trailerFrame').src = m.trailer + '?autoplay=1&rel=0';
+            const link = document.getElementById('trailerYoutubeLink');
+            link.href = m.trailerUrl || m.trailer.replace('/embed/', '/watch?v=');
+            document.getElementById('trailerModal').hidden = false;
+        }
+
+        function closeTrailer() {
+            const modal = document.getElementById('trailerModal');
+            if (modal.hidden) return;
+            modal.hidden = true;
+            document.getElementById('trailerFrame').src = '';
         }
 
         function bookMovie(movieId) {
@@ -282,28 +351,7 @@
 
         async function notifyMe(movieId) {
             const movie = await getMovieById(movieId);
-            if (movie) {
-                alert(`We'll notify you when "${movie.title}" is available for booking!`);
-            }
-        }
-
-        function deleteMovie(movieId, movieTitle) {
-            if (confirm(`Are you sure you want to remove "${movieTitle}"? This cannot be undone.`)) {
-                // Add to deleted list
-                const deletedIds = JSON.parse(localStorage.getItem('deleted_movie_ids') || '[]');
-                if (!deletedIds.includes(movieId)) {
-                    deletedIds.push(movieId);
-                    localStorage.setItem('deleted_movie_ids', JSON.stringify(deletedIds));
-                }
-
-                // Also try to remove from custom_movies if it exists there (cleanup)
-                const storedMovies = JSON.parse(localStorage.getItem('custom_movies') || '[]');
-                const updatedStored = storedMovies.filter(m => m.id !== movieId);
-                localStorage.setItem('custom_movies', JSON.stringify(updatedStored));
-
-                alert(`"${movieTitle}" has been removed.`);
-                location.reload();
-            }
+            if (movie) alert(`We'll notify you when "${movie.title}" is available for booking!`);
         }
     </script>
 </body>
