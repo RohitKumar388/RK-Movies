@@ -237,7 +237,9 @@ async function fetchMovies() {
             const storedMovies = JSON.parse(localStorage.getItem('custom_movies') || '[]');
             const deletedIds = JSON.parse(localStorage.getItem('deleted_movie_ids') || '[]');
 
-            const allMovies = [...storedMovies, ...moviesData];
+            // Built-in latest data wins over stale localStorage copies of the same movie.
+            const builtInIds = new Set(moviesData.map(m => m.id));
+            const allMovies = [...moviesData, ...storedMovies.filter(m => !builtInIds.has(m.id))];
             const activeMovies = allMovies.filter(m => !deletedIds.includes(m.id));
 
             resolve(activeMovies);
@@ -251,7 +253,9 @@ async function fetchMovieById(id) {
             const storedMovies = JSON.parse(localStorage.getItem('custom_movies') || '[]');
             const deletedIds = JSON.parse(localStorage.getItem('deleted_movie_ids') || '[]');
 
-            const allMovies = [...storedMovies, ...moviesData];
+            // Built-in latest data wins over stale localStorage copies of the same movie.
+            const builtInIds = new Set(moviesData.map(m => m.id));
+            const allMovies = [...moviesData, ...storedMovies.filter(m => !builtInIds.has(m.id))];
             // Even if we fetch by ID, check if it's deleted (optional, but good for direct links)
             if (deletedIds.includes(id)) {
                 resolve(null);
