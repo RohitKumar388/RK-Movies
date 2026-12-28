@@ -144,10 +144,6 @@ See `STYLE_GUIDE.md` for complete documentation on:
 - **Images**: Unsplash (placeholder images)
 - **Design Inspiration**: BookMyShow, District
 
-## License
-
-This project is open source and available for personal and commercial use.
-
 ---
 
 **Built with ❤️ for modern movie booking experiences**
@@ -155,3 +151,25 @@ This project is open source and available for personal and commercial use.
 
 
 
+
+## How to run locally
+
+No build step or dependencies are needed.
+
+1. Clone the repository: `git clone https://github.com/RohitKumar388/RK-Movies.git`
+2. Open `index.html` in your browser, or serve the folder with any static server (for example the VS Code Live Server extension).
+
+## Roadmap
+
+- [ ] Movie search and genre filtering
+- [ ] Seat-selection validation on the booking page
+- [ ] Accessibility pass (labels, focus states, contrast)
+- [ ] Responsive fixes for small mobile screens
+
+## Contributing
+
+Contributions are welcome. Please read CONTRIBUTING.md before opening a pull request.
+
+## License
+
+This project is licensed under the MIT License — see LICENSE.
