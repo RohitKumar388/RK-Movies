@@ -22,6 +22,7 @@ const latestMovies = [
         status: 'now-showing',
         trailer: 'https://www.youtube.com/embed/ICA0FzFn1eE',
         trailerUrl: 'https://www.youtube.com/watch?v=ICA0FzFn1eE',
+        trailerEmbeddable: false, // Red Chillies disabled embedding; open on YouTube
         releaseDate: '24 Dec 2026'
     },
     {

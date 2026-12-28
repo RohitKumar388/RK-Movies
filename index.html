@@ -331,6 +331,7 @@
         async function openTrailer(movieId) {
             const m = await getMovieById(movieId);
             if (!m || !m.trailer) return;
+            if (m.trailerEmbeddable === false) { window.open(m.trailerUrl, '_blank', 'noopener'); return; }
             document.getElementById('trailerTitle').textContent = m.title + ' — Official Trailer';
             document.getElementById('trailerFrame').src = m.trailer + '?autoplay=1&rel=0';
             const link = document.getElementById('trailerYoutubeLink');
