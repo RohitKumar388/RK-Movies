@@ -4,6 +4,17 @@ All notable changes to RK-Movies will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Upcoming movies with official trailer banners (29 Dec 2026): The Angry
+  Birds Movie 3 (8 Jan 2027, Paramount Pictures India trailer), Tairaki
+  (15 Jan 2027) and Operation Tral (22 Jan 2027, Hindi trailer)
+
+### Changed
+- Accessibility pass (issue #3): skip link, associated filter labels,
+  descriptive button labels, visible keyboard focus states, higher-contrast
+  text/accent colours, screen-reader result announcements, trailer-modal
+  focus handling and reduced-motion support
+
 ## [1.1.0] - 2026-12-28
 
 ### Added
@@ -21,7 +32,6 @@ All notable changes to RK-Movies will be documented in this file.
 ### Planned
 - Movie search and genre filtering
 - Seat-selection validation on the booking page
-- Accessibility pass (labels, focus states, contrast)
 - Responsive fixes for small mobile screens
 
 ## [1.0.0] - 2026-12-28

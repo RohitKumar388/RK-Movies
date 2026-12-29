@@ -4,7 +4,7 @@
 
 
 // ============================================
-// Latest movies — updated 28 Dec 2026
+// Latest movies — updated 29 Dec 2026
 // Daily update process runs until Sunday 3 Jan 2027.
 // Banner/poster use the official YouTube trailer thumbnail;
 // trailer links point to the official studio channels.
@@ -96,6 +96,34 @@ const latestMovies = [
         releaseDate: '8 Jan 2027'
     },
     {
+        id: 'angry-birds-movie-3', title: 'The Angry Birds Movie 3',
+        poster: 'https://i.ytimg.com/vi/NqsjtaBtVPg/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/NqsjtaBtVPg/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/NqsjtaBtVPg/maxresdefault.jpg',
+        rating: null, genres: ['Animation', 'Comedy', 'Family'], duration: 0, year: 2027,
+        language: ['English', 'Hindi'],
+        synopsis: 'Red and Silver are now parents of three kids, and parenthood turns out to be the real game-changer when the flock is pulled back into action.',
+        cast: ['Jason Sudeikis', 'Josh Gad', 'Rachel Bloom', 'Danny McBride'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/NqsjtaBtVPg',
+        trailerUrl: 'https://www.youtube.com/watch?v=NqsjtaBtVPg',
+        releaseDate: '8 Jan 2027'
+    },
+    {
+        id: 'tairaki', title: 'Tairaki',
+        poster: 'https://i.ytimg.com/vi/KLq5gQtpurw/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/KLq5gQtpurw/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/KLq5gQtpurw/maxresdefault.jpg',
+        rating: null, genres: ['Sports', 'Drama'], duration: 0, year: 2027,
+        language: ['Hindi'],
+        synopsis: 'A Hindi swimming sports drama about the discipline, setbacks and grit behind chasing a place in the pool.',
+        cast: ['Ankur Agrawal', 'Sanya Sagar', 'Vihan Vyas'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/KLq5gQtpurw',
+        trailerUrl: 'https://www.youtube.com/watch?v=KLq5gQtpurw',
+        releaseDate: '15 Jan 2027'
+    },
+    {
         id: 'love-and-war', title: 'Love & War',
         poster: 'https://i.ytimg.com/vi/Tu2Akm0mWTM/maxresdefault.jpg',
         thumbnail: 'https://i.ytimg.com/vi/Tu2Akm0mWTM/maxresdefault.jpg',
@@ -108,6 +136,20 @@ const latestMovies = [
         trailer: 'https://www.youtube.com/embed/Tu2Akm0mWTM',
         trailerUrl: 'https://www.youtube.com/watch?v=Tu2Akm0mWTM',
         releaseDate: '21 Jan 2027'
+    },
+    {
+        id: 'operation-tral', title: 'Operation Tral',
+        poster: 'https://i.ytimg.com/vi/9eCj5bM2KAk/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/9eCj5bM2KAk/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/9eCj5bM2KAk/maxresdefault.jpg',
+        rating: null, genres: ['Action', 'Thriller', 'Drama'], duration: 0, year: 2027,
+        language: ['Hindi', 'Malayalam', 'Tamil', 'Telugu', 'Kannada'],
+        synopsis: 'NIA officer Harshavardhan IPS investigates a devastating convoy attack in Tral, Kashmir, hunting who recruited, financed and protected the attackers.',
+        cast: ['Jayasurya', 'Ritika Singh', 'Murali Sharma', 'Vinay Rai'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/9eCj5bM2KAk',
+        trailerUrl: 'https://www.youtube.com/watch?v=9eCj5bM2KAk',
+        releaseDate: '22 Jan 2027'
     }
 ];
 

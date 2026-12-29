@@ -22,6 +22,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
     <!-- Header -->
     <header class="header">
         <div class="container">
@@ -29,8 +30,8 @@
                 <div class="logo">
                     <span class="logo-text">RK</span>
                 </div>
-                <nav class="nav-menu" id="navMenu">
-                    <a href="index.html" class="nav-link active">Home</a>
+                <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+                    <a href="index.html" class="nav-link active" aria-current="page">Home</a>
                     <a href="#about" class="nav-link">About</a>
                     <a href="#help" class="nav-link">Help</a>
                     <a href="#settings" class="nav-link">Settings</a>
@@ -40,27 +41,29 @@
                     <a href="#signin" class="nav-link">Sign In</a>
                 </nav>
                 <div class="header-actions">
-                    <button class="icon-btn" id="searchToggle" aria-label="Search">
-                        <i class="fas fa-search"></i>
+                    <button class="icon-btn" id="searchToggle" aria-label="Search" aria-expanded="false" aria-controls="headerSearch">
+                        <i class="fas fa-search" aria-hidden="true"></i>
                     </button>
                     <div class="header-search-container" id="headerSearch">
-                        <input type="text" class="header-search-input" placeholder="Search movies, theaters, events...">
-                        <button class="header-search-btn"><i class="fas fa-arrow-right"></i></button>
+                        <label class="visually-hidden" for="headerSearchInput">Search movies, theaters and events</label>
+                        <input type="search" id="headerSearchInput" class="header-search-input" placeholder="Search movies, theaters, events...">
+                        <button class="header-search-btn" aria-label="Submit search"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                     </div>
                     <button class="icon-btn" aria-label="Notifications">
-                        <i class="fas fa-bell"></i>
+                        <i class="fas fa-bell" aria-hidden="true"></i>
                     </button>
                     <button class="icon-btn profile-btn" aria-label="My Profile">
-                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-user-circle" aria-hidden="true"></i>
                     </button>
                 </div>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
-                    <i class="fas fa-bars"></i>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
     </header>
 
+    <main id="mainContent">
     <!-- Hero Section: rotating latest-movie banner -->
     <section class="hero hero-banner" id="heroBanner" aria-label="Featured movie">
         <img class="hero-banner-img" id="heroBannerImg" src="" alt="">
@@ -70,9 +73,9 @@
             <p class="hero-meta" id="heroMeta"></p>
             <div class="hero-actions">
                 <button class="btn-primary" id="heroBookBtn">Book Now</button>
-                <button class="btn-secondary hero-trailer-btn" id="heroTrailerBtn"><i class="fas fa-play"></i> Watch Trailer</button>
+                <button class="btn-secondary hero-trailer-btn" id="heroTrailerBtn"><i class="fas fa-play" aria-hidden="true"></i> Watch Trailer</button>
             </div>
-            <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured movies"></div>
+            <div class="hero-dots" id="heroDots" role="group" aria-label="Featured movies"></div>
         </div>
     </section>
 
@@ -88,7 +91,7 @@
                     <option value="bangalore">Bangalore</option>
                     <option value="hyderabad">Hyderabad</option>
                 </select>
-                <i class="fas fa-chevron-down dropdown-icon"></i>
+                <i class="fas fa-chevron-down dropdown-icon" aria-hidden="true"></i>
             </div>
             <div class="filters">
                 <div class="filter-group filter-search">
@@ -96,7 +99,7 @@
                     <input type="search" id="movieSearch" class="filter-select" placeholder="Search latest movies..." aria-label="Search movies">
                 </div>
                 <div class="filter-group">
-                    <label>Genre</label>
+                    <label for="genreFilter">Genre</label>
                     <select class="filter-select" id="genreFilter" aria-label="Filter by genre">
                         <option value="">All Genres</option>
                         <option value="Action">Action</option>
@@ -107,15 +110,15 @@
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label>Date</label>
-                    <select class="filter-select">
+                    <label for="dateFilter">Date</label>
+                    <select class="filter-select" id="dateFilter">
                         <option>Today</option>
                         <option>Tomorrow</option>
                         <option>This Week</option>
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label>Language</label>
+                    <label for="languageFilter">Language</label>
                     <select class="filter-select" id="languageFilter" aria-label="Filter by language">
                         <option value="">All Languages</option>
                         <option value="Hindi">Hindi</option>
@@ -125,7 +128,7 @@
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label>Rating</label>
+                    <label for="ratingFilter">Rating</label>
                     <select class="filter-select" id="ratingFilter" aria-label="Filter by rating">
                         <option value="0">All Ratings</option>
                         <option value="4">4+ Stars</option>
@@ -136,6 +139,8 @@
             </div>
         </div>
     </section>
+
+    <p class="visually-hidden" id="resultsStatus" role="status" aria-live="polite"></p>
 
     <!-- Now Showing Section -->
     <section class="movie-section">
@@ -161,16 +166,16 @@
     <section class="bookings-section" id="bookings">
         <div class="container">
             <h2 class="section-title">My Bookings</h2>
-            <div class="bookings-tabs">
-                <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
-                <button class="tab-btn" data-tab="past">Past Bookings</button>
+            <div class="bookings-tabs" role="tablist" aria-label="My bookings">
+                <button class="tab-btn active" id="tab-upcoming" role="tab" aria-selected="true" aria-controls="upcomingTab" data-tab="upcoming">Upcoming</button>
+                <button class="tab-btn" id="tab-past" role="tab" aria-selected="false" aria-controls="pastTab" data-tab="past">Past Bookings</button>
             </div>
 
             <div class="bookings-content">
-                <div class="tab-content active" id="upcomingTab">
+                <div class="tab-content active" id="upcomingTab" role="tabpanel" aria-labelledby="tab-upcoming">
                     <div class="empty-bookings">
                         <div class="empty-icon">
-                            <i class="fas fa-calendar-times"></i>
+                            <i class="fas fa-calendar-times" aria-hidden="true"></i>
                         </div>
                         <h3>No Upcoming Bookings</h3>
                         <p>You haven't booked any tickets yet. Start exploring movies and book your first show!</p>
@@ -178,10 +183,10 @@
                     </div>
                 </div>
 
-                <div class="tab-content" id="pastTab">
+                <div class="tab-content" id="pastTab" role="tabpanel" aria-labelledby="tab-past">
                     <div class="empty-bookings">
                         <div class="empty-icon">
-                            <i class="fas fa-history"></i>
+                            <i class="fas fa-history" aria-hidden="true"></i>
                         </div>
                         <h3>No Past Bookings</h3>
                         <p>Your booking history will appear here once you watch movies.</p>
@@ -193,8 +198,10 @@
     </section>
 
 
+    </main>
+
     <!-- Trailer modal -->
-    <div class="trailer-modal" id="trailerModal" hidden role="dialog" aria-modal="true" aria-label="Movie trailer">
+    <div class="trailer-modal" id="trailerModal" hidden role="dialog" aria-modal="true" aria-labelledby="trailerTitle">
         <div class="trailer-modal-box">
             <button class="trailer-close" id="trailerClose" aria-label="Close trailer">&times;</button>
             <h3 id="trailerTitle"></h3>
@@ -209,9 +216,9 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>Contact Us</h3>
-                    <p><i class="fas fa-phone"></i> +91 123-456-7890</p>
-                    <p><i class="fas fa-envelope"></i> support@rkmovies.com</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra, India</p>
+                    <p><i class="fas fa-phone" aria-hidden="true"></i> +91 123-456-7890</p>
+                    <p><i class="fas fa-envelope" aria-hidden="true"></i> support@rkmovies.com</p>
+                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Pune, Maharashtra, India</p>
                 </div>
                 <div class="footer-section">
                     <h3>Quick Links</h3>
@@ -223,9 +230,9 @@
                 <div class="footer-section">
                     <h3>Follow Us</h3>
                     <div class="social-icons">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -240,13 +247,16 @@
         // RK Movies home — latest movies, rotating banner, search/filters, trailers.
         // Updated daily until Sunday 3 Jan 2027.
         let allMoviesCache = [];
+        let lastFocusedElement = null;
         let heroIndex = 0, heroTimer = null, heroMovies = [];
 
         document.addEventListener('DOMContentLoaded', async function () {
             allMoviesCache = await getAllMovies();
             heroMovies = allMoviesCache.filter(m => m.status === 'now-showing').slice(0, 4);
             renderHero(0);
-            heroTimer = setInterval(() => renderHero((heroIndex + 1) % heroMovies.length), 6000);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                heroTimer = setInterval(() => renderHero((heroIndex + 1) % heroMovies.length), 6000);
+            }
             renderSections();
             ['movieSearch','genreFilter','languageFilter','ratingFilter'].forEach(id => {
                 const el = document.getElementById(id);
@@ -272,7 +282,7 @@
             document.getElementById('heroBookBtn').onclick = () => bookMovie(m.id);
             document.getElementById('heroTrailerBtn').onclick = () => openTrailer(m.id);
             document.getElementById('heroDots').innerHTML = heroMovies.map((h, j) =>
-                `<button class="hero-dot${j===i?' active':''}" aria-label="Show ${h.title}" onclick="renderHero(${j})"></button>`).join('');
+                `<button class="hero-dot${j===i?' active':''}" aria-label="Show ${h.title}"${j===i?' aria-current="true"':''} onclick="renderHero(${j})"></button>`).join('');
         }
 
         function currentFilters() {
@@ -308,9 +318,9 @@
                     <p class="movie-duration">${meta}</p>
                     <div class="card-actions">
                         ${upcoming
-                          ? `<button class="btn-secondary notify-btn" onclick="notifyMe('${m.id}')">Notify Me</button>`
-                          : `<button class="btn-primary book-btn" onclick="bookMovie('${m.id}')">Book Now</button>`}
-                        <button class="btn-secondary trailer-btn" onclick="openTrailer('${m.id}')"><i class="fas fa-play"></i> Trailer</button>
+                          ? `<button class="btn-secondary notify-btn" aria-label="Notify me about ${m.title}" onclick="notifyMe('${m.id}')">Notify Me</button>`
+                          : `<button class="btn-primary book-btn" aria-label="Book tickets for ${m.title}" onclick="bookMovie('${m.id}')">Book Now</button>`}
+                        <button class="btn-secondary trailer-btn" aria-label="Watch official trailer of ${m.title}" onclick="openTrailer('${m.id}')"><i class="fas fa-play" aria-hidden="true"></i> Trailer</button>
                     </div>
                 </div>
             </article>`;
@@ -323,6 +333,8 @@
             document.getElementById('nowShowing').innerHTML =
                 now.length ? now.map(m => cardHtml(m, false)).join('')
                            : '<p class="no-results">No movies match your search. Try another title, genre or language.</p>';
+            document.getElementById('resultsStatus').textContent =
+                now.length + ' movies now showing, ' + up.length + ' upcoming releases.';
             document.getElementById('upcomingReleases').innerHTML =
                 up.length ? up.map(m => cardHtml(m, true)).join('')
                           : '<p class="no-results">No upcoming movies match your search.</p>';
@@ -336,7 +348,9 @@
             document.getElementById('trailerFrame').src = m.trailer + '?autoplay=1&rel=0';
             const link = document.getElementById('trailerYoutubeLink');
             link.href = m.trailerUrl || m.trailer.replace('/embed/', '/watch?v=');
+            lastFocusedElement = document.activeElement;
             document.getElementById('trailerModal').hidden = false;
+            document.getElementById('trailerClose').focus();
         }
 
         function closeTrailer() {
@@ -344,6 +358,7 @@
             if (modal.hidden) return;
             modal.hidden = true;
             document.getElementById('trailerFrame').src = '';
+            if (lastFocusedElement) lastFocusedElement.focus();
         }
 
         function bookMovie(movieId) {
