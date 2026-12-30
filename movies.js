@@ -4,7 +4,7 @@
 
 
 // ============================================
-// Latest movies — updated 29 Dec 2026
+// Latest movies — updated 30 Dec 2026
 // Daily update process runs until Sunday 3 Jan 2027.
 // Banner/poster use the official YouTube trailer thumbnail;
 // trailer links point to the official studio channels.
@@ -121,6 +121,34 @@ const latestMovies = [
         status: 'upcoming',
         trailer: 'https://www.youtube.com/embed/KLq5gQtpurw',
         trailerUrl: 'https://www.youtube.com/watch?v=KLq5gQtpurw',
+        releaseDate: '15 Jan 2027'
+    },
+    {
+        id: 'children-of-blood-and-bone', title: 'Children of Blood and Bone',
+        poster: 'https://i.ytimg.com/vi/HnWvg90lQt8/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/HnWvg90lQt8/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/HnWvg90lQt8/maxresdefault.jpg',
+        rating: null, genres: ['Action', 'Adventure', 'Drama'], duration: 0, year: 2027,
+        language: ['English'],
+        synopsis: 'In Orisha, where magic was stolen from the maji, Zelie fights to restore it and free her people in Gina Prince-Bythewood\u2019s adaptation of Tomi Adeyemi\u2019s bestselling novel.',
+        cast: ['Thuso Mbedu', 'Damson Idris', 'Amandla Stenberg', 'Idris Elba', 'Viola Davis'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/HnWvg90lQt8',
+        trailerUrl: 'https://www.youtube.com/watch?v=HnWvg90lQt8',
+        releaseDate: '15 Jan 2027'
+    },
+    {
+        id: 'the-beekeeper-2', title: 'The Beekeeper 2',
+        poster: 'https://i.ytimg.com/vi/5HK3wimDxBI/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/5HK3wimDxBI/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/5HK3wimDxBI/maxresdefault.jpg',
+        rating: null, genres: ['Action', 'Thriller'], duration: 0, year: 2027,
+        language: ['English'],
+        synopsis: 'Adam Clay is pulled back into action against rogue Beekeepers from his own former organisation in Timo Tjahjanto\u2019s sequel.',
+        cast: ['Jason Statham', 'Jeremy Irons', 'Yara Shahidi', 'Emmy Raver-Lampman'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/5HK3wimDxBI',
+        trailerUrl: 'https://www.youtube.com/watch?v=5HK3wimDxBI',
         releaseDate: '15 Jan 2027'
     },
     {

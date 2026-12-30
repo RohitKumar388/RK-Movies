@@ -2721,3 +2721,41 @@ body {
         scroll-behavior: auto !important;
     }
 }
+
+/* ============================================
+   Mobile responsive fixes (30 Dec 2026, issue #4)
+   Small phones down to 360px: no horizontal
+   scrolling, readable hero, full-width actions
+   and tap targets that fit the screen.
+   ============================================ */
+@media (max-width: 480px) {
+    html, body { overflow-x: hidden; }
+    img, iframe, video { max-width: 100%; }
+    .header-content { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0; }
+    .logo-text { font-size: 1.15rem; }
+    .hero-banner { min-height: 300px; }
+    .hero-banner-overlay { padding: 64px 16px 22px; }
+    .hero-title { font-size: 1.9rem; overflow-wrap: break-word; }
+    .hero-meta { font-size: 0.92rem; }
+    .hero-actions .btn-primary, .hero-actions .btn-secondary { flex: 1 1 100%; text-align: center; }
+    .filters, .filter-search { width: 100%; }
+    .filter-select, .filter-search input { width: 100%; min-width: 0; box-sizing: border-box; }
+    .movie-card { min-width: 0; width: 100%; box-sizing: border-box; }
+    .card-actions .btn-primary, .card-actions .btn-secondary { white-space: normal; }
+    .trailer-btn { min-width: 0; }
+    .trailer-modal { padding: 10px; }
+    .trailer-modal-box { padding: 14px; box-sizing: border-box; }
+    .snacks-grid, .footer-content { grid-template-columns: 1fr; }
+    .seat { width: 32px; height: 32px; }
+    .step-line { width: 28px; }
+    .payment-form, .booking-card { padding: 1rem; box-sizing: border-box; }
+    .btn-large, .btn-primary, .btn-secondary { min-height: 44px; }
+}
+@media (max-width: 360px) {
+    .container { padding: 0 12px; }
+    .hero-title { font-size: 1.65rem; }
+    .section-title { font-size: 1.35rem; }
+    .movie-detail-title { font-size: 1.55rem; }
+    .time-slot { min-width: 68px; }
+    .seat { width: 30px; height: 30px; font-size: 0.7rem; }
+}
