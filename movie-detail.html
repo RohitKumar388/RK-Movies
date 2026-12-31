@@ -54,6 +54,7 @@
 
     <!-- Movie Detail Section -->
     <section class="movie-detail-section">
+        <div class="movie-detail-backdrop" id="movieBackdrop" aria-hidden="true"></div>
         <div class="container">
             <div class="movie-detail-content" id="movieDetailContent">
                 <!-- Movie details will be loaded dynamically -->
@@ -129,22 +130,38 @@
             }
         });
 
+        let currentMovie = null;
+        let lastFocusedElement = null;
+
         function loadMovieDetails(movie) {
+            currentMovie = movie;
+            document.title = movie.title + ' - RK Movies';
+            const backdrop = document.getElementById('movieBackdrop');
+            const bannerUrl = movie.banner || movie.poster;
+            if (backdrop && bannerUrl) {
+                backdrop.style.backgroundImage = `linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.85)), url("${bannerUrl}")`;
+            }
+            const isUpcoming = movie.status === 'upcoming';
             const container = document.getElementById('movieDetailContent');
 
             container.innerHTML = `
                 <div class="movie-detail-poster">
-                    <img src="${movie.poster}" alt="${movie.title}">
+                    <img src="${movie.poster}" alt="${movie.title} poster" onerror="this.onerror=null;this.src='${movie.thumbnail || movie.poster}';">
                     ${movie.rating ? `<div class="rating-badge large">${movie.rating}</div>` : ''}
+                    <span class="detail-status-badge ${isUpcoming ? 'coming-soon' : ''}">${isUpcoming ? 'Coming Soon' : 'Now Showing'}</span>
+                    ${movie.trailer ? `
+                    <button class="detail-play-btn" onclick="openTrailer()" aria-label="Watch official trailer of ${movie.title}">
+                        <i class="fas fa-play" aria-hidden="true"></i>
+                    </button>` : ''}
                 </div>
                 <div class="movie-detail-info">
                     <h1 class="movie-detail-title">${movie.title}</h1>
                     <div class="movie-meta">
-                        ${movie.duration ? `<span class="meta-item"><i class="fas fa-clock"></i> ${movie.duration} min</span>` : ''}
-                        <span class="meta-item"><i class="fas fa-calendar"></i> ${movie.year}</span>
-                        <span class="meta-item"><i class="fas fa-film"></i> ${movie.genres.join(', ')}</span>
-                        <span class="meta-item"><i class="fas fa-globe"></i> ${Array.isArray(movie.language) ? movie.language.join(', ') : movie.language}</span>
-                        ${movie.status === 'upcoming' ? `<span class="meta-item" style="color: var(--accent-color); font-weight: bold;"><i class="fas fa-rocket"></i> Releasing on: ${movie.releaseDate}</span>` : ''}
+                        ${movie.duration ? `<span class="meta-item"><i class="fas fa-clock" aria-hidden="true"></i> ${movie.duration} min</span>` : ''}
+                        <span class="meta-item"><i class="fas fa-calendar" aria-hidden="true"></i> ${movie.year}</span>
+                        <span class="meta-item"><i class="fas fa-film" aria-hidden="true"></i> ${movie.genres.join(', ')}</span>
+                        <span class="meta-item"><i class="fas fa-globe" aria-hidden="true"></i> ${Array.isArray(movie.language) ? movie.language.join(', ') : movie.language}</span>
+                        ${movie.releaseDate ? `<span class="meta-item detail-release-date"><i class="fas fa-rocket" aria-hidden="true"></i> ${isUpcoming ? 'Releasing on' : 'Released on'}: ${movie.releaseDate}</span>` : ''}
                     </div>
                     <div class="movie-description">
                         <h3>Synopsis</h3>
@@ -158,60 +175,73 @@
                     </div>
                 <div class="movie-actions">
                     ${movie.status === 'now-showing' ? `
-                        <button class="btn-primary btn-large" onclick="proceedToBooking('${movie.id}')">
-                            <i class="fas fa-ticket-alt"></i> Book Tickets
+                        <button class="btn-primary btn-large" onclick="proceedToBooking('${movie.id}')" aria-label="Book tickets for ${movie.title}">
+                            <i class="fas fa-ticket-alt" aria-hidden="true"></i> Book Tickets
                         </button>
                     ` : `
-                        <button class="btn-secondary btn-large" onclick="notifyMe('${movie.id}')">
-                            <i class="fas fa-bell"></i> Notify Me
+                        <button class="btn-secondary btn-large" onclick="notifyMe('${movie.id}')" aria-label="Notify me when ${movie.title} opens for booking">
+                            <i class="fas fa-bell" aria-hidden="true"></i> Notify Me
                         </button>
                     `}
                     ${movie.trailer ? `
-                        <button class="btn-secondary btn-large" onclick="openTrailer('${movie.trailer}')">
-                            <i class="fas fa-play"></i> Watch Trailer
+                        <button class="btn-secondary btn-large" onclick="openTrailer()" aria-label="Watch official trailer of ${movie.title}">
+                            <i class="fas fa-play" aria-hidden="true"></i> Watch Trailer
                         </button>
                     ` : ''}
-                    <button class="btn-secondary btn-large" onclick="addToWatchlist('${movie.id}')">
-                        <i class="fas fa-heart"></i> Add to Watchlist
+                    <button class="btn-secondary btn-large" onclick="addToWatchlist('${movie.id}')" aria-label="Add ${movie.title} to watchlist">
+                        <i class="fas fa-heart" aria-hidden="true"></i> Add to Watchlist
                     </button>
                 </div>
             </div>
         `;
         }
 
-        function openTrailer(videoUrl) {
-            // Helper to ensure embed URL
-            let embedUrl = videoUrl;
-            if (!videoUrl.includes('embed')) {
-                if (videoUrl.includes('youtu.be/')) {
-                    const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
-                    embedUrl = `https://www.youtube.com/embed/${videoId}`;
-                } else if (videoUrl.includes('watch?v=')) {
-                    const videoId = new URLSearchParams(new URL(videoUrl).search).get('v');
-                    embedUrl = `https://www.youtube.com/embed/${videoId}`;
+        function openTrailer() {
+            const movie = currentMovie;
+            if (!movie || !movie.trailer) return;
+            // Some studios disable embedding (e.g. King): open the official YouTube page instead.
+            const watchUrl = movie.trailerUrl || movie.trailer.replace('/embed/', '/watch?v=');
+            if (movie.trailerEmbeddable === false) {
+                window.open(watchUrl, '_blank', 'noopener');
+                return;
+            }
+            let embedUrl = movie.trailer;
+            if (!embedUrl.includes('embed')) {
+                if (embedUrl.includes('youtu.be/')) {
+                    embedUrl = 'https://www.youtube.com/embed/' + embedUrl.split('youtu.be/')[1].split('?')[0];
+                } else if (embedUrl.includes('watch?v=')) {
+                    embedUrl = 'https://www.youtube.com/embed/' + new URLSearchParams(new URL(embedUrl).search).get('v');
                 }
             }
-
+            const sep = embedUrl.includes('?') ? '&' : '?';
+            lastFocusedElement = document.activeElement;
             const modal = document.createElement('div');
             modal.className = 'video-modal-overlay';
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            modal.setAttribute('aria-label', movie.title + ' official trailer');
             modal.innerHTML = `
             <div class="video-modal-content">
-                <button class="video-modal-close" onclick="closeTrailer()">
-                    <i class="fas fa-times"></i>
+                <button class="video-modal-close" onclick="closeTrailer()" aria-label="Close trailer">
+                    <i class="fas fa-times" aria-hidden="true"></i>
                 </button>
                 <div class="video-container">
-                    <iframe src="${embedUrl}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    <iframe src="${embedUrl}${sep}autoplay=1&rel=0" title="${movie.title} official trailer" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+                <div class="video-modal-footer">
+                    <span>${movie.title} — Official Trailer</span>
+                    <a href="${watchUrl}" target="_blank" rel="noopener">Watch on YouTube <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
                 </div>
             </div>
         `;
             document.body.appendChild(modal);
-            document.body.style.overflow = 'hidden'; // Prevent scrolling
-
-            // Close on click outside
+            document.body.style.overflow = 'hidden';
+            modal.querySelector('.video-modal-close').focus();
             modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    closeTrailer();
-                }
+                if (e.target === modal) closeTrailer();
+            });
+            modal.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeTrailer();
             });
         }
 
@@ -219,7 +249,8 @@
             const modal = document.querySelector('.video-modal-overlay');
             if (modal) {
                 modal.remove();
-                document.body.style.overflow = ''; // Restore scrolling
+                document.body.style.overflow = '';
+                if (lastFocusedElement) lastFocusedElement.focus();
             }
         }
 

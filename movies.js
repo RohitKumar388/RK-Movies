@@ -4,7 +4,7 @@
 
 
 // ============================================
-// Latest movies — updated 30 Dec 2026
+// Latest movies — updated 31 Dec 2026
 // Daily update process runs until Sunday 3 Jan 2027.
 // Banner/poster use the official YouTube trailer thumbnail;
 // trailer links point to the official studio channels.
@@ -59,10 +59,10 @@ const latestMovies = [
         thumbnail: 'https://i.ytimg.com/vi/SLiWA0DIMQw/maxresdefault.jpg',
         banner: 'https://i.ytimg.com/vi/SLiWA0DIMQw/maxresdefault.jpg',
         rating: null, genres: ['Adventure', 'Comedy', 'Action'], duration: 0, year: 2026,
-        language: ['English', 'Hindi'],
+        language: ['English', 'Hindi', 'Tamil', 'Telugu'],
         synopsis: 'The game escapes into the real world for one last, no-reset mission with Bravestone and the gang.',
         cast: ['Dwayne Johnson', 'Kevin Hart', 'Jack Black', 'Karen Gillan'],
-        status: 'upcoming',
+        status: 'now-showing',
         trailer: 'https://www.youtube.com/embed/SLiWA0DIMQw',
         trailerUrl: 'https://www.youtube.com/watch?v=SLiWA0DIMQw',
         releaseDate: '31 Dec 2026'
@@ -79,6 +79,20 @@ const latestMovies = [
         status: 'upcoming',
         trailer: 'https://www.youtube.com/embed/gEAcPM_d3kw',
         trailerUrl: 'https://www.youtube.com/watch?v=gEAcPM_d3kw',
+        releaseDate: '1 Jan 2027'
+    },
+    {
+        id: 'jhimma-3', title: 'Jhimma 3',
+        poster: 'https://i.ytimg.com/vi/S8wV2RQeNJ0/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/S8wV2RQeNJ0/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/S8wV2RQeNJ0/maxresdefault.jpg',
+        rating: null, genres: ['Comedy', 'Drama'], duration: 0, year: 2027,
+        language: ['Marathi'],
+        synopsis: 'Hemant Dhome flips the franchise: this time eight men head off on a Sri Lanka trip, with the familiar Jhimma women joining the journey.',
+        cast: ['Siddharth Chandekar', 'Amey Wagh', 'Hemant Dhome', 'Suhas Joshi', 'Sayali Sanjeev', 'Kshitee Jog'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/S8wV2RQeNJ0',
+        trailerUrl: 'https://www.youtube.com/watch?v=S8wV2RQeNJ0',
         releaseDate: '1 Jan 2027'
     },
     {
