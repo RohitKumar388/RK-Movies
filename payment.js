@@ -12,12 +12,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const netbankingForm = document.getElementById('netbankingForm');
     const upiForm = document.getElementById('upiForm');
 
-    paymentOptions.forEach(option => {
+    paymentOptions.forEach(option => { option.setAttribute('tabindex', '0'); option.setAttribute('role', 'button'); option.setAttribute('aria-pressed', option.classList.contains('active') ? 'true' : 'false'); option.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); option.click(); } });
         option.addEventListener('click', function () {
             const method = this.dataset.method;
 
             // Remove active class from all options
-            paymentOptions.forEach(opt => opt.classList.remove('active'));
+            paymentOptions.forEach(opt => { opt.classList.remove('active'); opt.setAttribute('aria-pressed', 'false'); }); this.setAttribute('aria-pressed', 'true');
             // Add active class to clicked option
             this.classList.add('active');
 
@@ -142,9 +142,10 @@ function loadBookingData() {
     const ticketCount = selectedSeats.length;
 
     document.getElementById('ticketCount').textContent = ticketCount;
+    if (!bookingData || ticketCount === 0) { const main = document.querySelector('main') || document.body; if (!document.getElementById('paymentEmptyState')) { const note = document.createElement('div'); note.id = 'paymentEmptyState'; note.setAttribute('role', 'alert'); note.style.cssText = 'padding:14px;border:1px solid #b45309;border-radius:8px;margin:16px auto;max-width:720px;'; note.innerHTML = 'No booking to pay for yet — no seats are selected. <a href="index.html">Browse movies</a> and pick a show first; payment buttons stay disabled until then.'; main.prepend(note); } document.querySelectorAll('button[type="submit"], #upiCompleteBtn').forEach(b => { b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.title = 'Select seats before paying'; }); }
     document.getElementById('selectedSeats').innerHTML = ticketCount
         ? selectedSeats.map(s => `<span class="selected-seat">${s.id}</span>`).join('')
-        : '<span class="no-seats">No seats selected</span>';
+        : '<span class="no-seats">No seats selected — go back and pick seats first</span>';
 
     // Load selected snacks
     const selectedSnacks = JSON.parse(sessionStorage.getItem('selectedSnacks') || '[]');
@@ -264,7 +265,9 @@ async function showPaymentSuccess() {
         </div>
     `;
 
+    modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Payment successful');
     document.body.appendChild(modal);
+    const firstBtn = modal.querySelector('button'); if (firstBtn) firstBtn.focus();
 
     // Add modal styles
     const style = document.createElement('style');
@@ -330,11 +333,13 @@ function validateCardForm() {
         return false;
     }
 
+    let luhnSum = 0; for (let i = 0; i < cardNumber.length; i++) { let d = parseInt(cardNumber[cardNumber.length - 1 - i], 10); if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9; } luhnSum += d; } if (luhnSum % 10 !== 0) { alert('Please check the card number — it does not look valid'); return false; }
     if (!/^\d{2}\/\d{2}$/.test(expiryDate)) {
         alert('Please enter a valid expiry date (MM/YY)');
         return false;
     }
 
+    const expMonth = parseInt(expiryDate.substring(0, 2), 10); const expYear = 2000 + parseInt(expiryDate.substring(3, 5), 10); const now = new Date(); if (expMonth < 1 || expMonth > 12 || expYear < now.getFullYear() || (expYear === now.getFullYear() && expMonth < now.getMonth() + 1)) { alert('Please enter a valid, non-expired expiry date (MM/YY)'); return false; }
     if (cvv.length < 3 || cvv.length > 4) {
         alert('Please enter a valid CVV');
         return false;

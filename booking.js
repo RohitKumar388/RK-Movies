@@ -34,12 +34,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const convenienceFee = document.getElementById('convenienceFee');
     if (convenienceFee) convenienceFee.textContent = convenienceFeeAmount;
+    if (!bookingData) { const summary = document.querySelector('.booking-summary'); if (summary && !document.getElementById('bookingEmptyState')) { const note = document.createElement('div'); note.id = 'bookingEmptyState'; note.setAttribute('role', 'status'); note.style.cssText = 'padding:12px;border:1px solid var(--border-color,#444);border-radius:8px;margin-bottom:12px;'; note.innerHTML = 'No show selected yet. Pick seats here, or <a href="index.html">browse movies</a> to choose a film and showtime first.'; summary.prepend(note); } }
+    const liveRegion = document.createElement('div'); liveRegion.id = 'seatLiveRegion'; liveRegion.setAttribute('aria-live', 'polite'); liveRegion.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);'; document.body.appendChild(liveRegion);
 
     const seats = document.querySelectorAll('.seat.available');
     const MAX_SEATS = 10;
 
     seats.forEach(seat => {
-        seat.setAttribute('tabindex', '0');
+        seat.setAttribute('tabindex', '0'); seat.setAttribute('role', 'button'); seat.setAttribute('aria-pressed', 'false'); seat.setAttribute('aria-label', 'Seat ' + seat.dataset.seat + (seat.classList.contains('premium') ? ', premium' : ', regular'));
 
         seat.addEventListener('click', function () {
             const seatId = this.dataset.seat;
@@ -50,13 +52,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 selectedSeats = selectedSeats.filter(s => s.id !== seatId);
             } else {
                 if (selectedSeats.length >= MAX_SEATS) {
-                    alert(`You can select a maximum of ${MAX_SEATS} seats.`);
+                    const lr = document.getElementById('seatLiveRegion'); if (lr) lr.textContent = 'Maximum ' + MAX_SEATS + ' seats per booking.'; alert(`You can select a maximum of ${MAX_SEATS} seats.`);
                     return;
                 }
                 this.classList.add('selected');
                 selectedSeats.push({ id: seatId, premium: isPremium });
             }
 
+            this.setAttribute('aria-pressed', this.classList.contains('selected') ? 'true' : 'false'); const lr2 = document.getElementById('seatLiveRegion'); if (lr2) lr2.textContent = 'Seat ' + seatId + (this.classList.contains('selected') ? ' selected. ' : ' removed. ') + selectedSeats.length + ' seat(s) selected.';
             updateBookingSummary();
         });
 
@@ -121,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!selectedSeats.length) return;
 
                 seatSelection.style.display = 'none';
-                snacksSection.style.display = 'block';
+                snacksSection.style.display = 'block'; snacksSection.setAttribute('tabindex', '-1'); snacksSection.focus({ preventScroll: false }); window.scrollTo({ top: 0, behavior: 'smooth' });
                 backBtn.style.display = 'block';
                 proceedBtn.textContent = 'Proceed to Payment';
                 currentStep = 2;
@@ -220,14 +223,14 @@ function updateBookingSummary() {
 
     selectedSeatsContainer.innerHTML = count
         ? selectedSeats.map(s => `<span class="selected-seat">${s.id}</span>`).join('')
-        : '<span class="no-seats">No seats selected</span>';
+        : '<span class="no-seats">No seats selected yet — pick a seat above to continue</span>';
 
     // Update snacks display
     if (selectedSnacksContainer && snacksSummary && snacksPriceRow) {
         const snacksCount = selectedSnacks.reduce((sum, s) => sum + s.quantity, 0);
         selectedSnacksContainer.innerHTML = snacksCount
             ? selectedSnacks.map(s => `<span class="selected-snack">${s.quantity}x ${formatSnackName(s.id)}</span>`).join('')
-            : '<span class="no-snacks">No snacks selected</span>';
+            : '<span class="no-snacks">No snacks selected (optional — you can continue without snacks)</span>';
 
         if (snacksCount > 0) {
             snacksSummary.style.display = 'block';
@@ -262,6 +265,7 @@ function updateBookingSummary() {
         proceedBtn.textContent = 'Proceed to Payment';
     }
 
+    proceedBtn.setAttribute('aria-disabled', proceedBtn.disabled ? 'true' : 'false'); proceedBtn.title = proceedBtn.disabled ? 'Select at least one seat to continue' : '';
     proceedBtn.style.opacity = proceedBtn.disabled ? '0.6' : '1';
     proceedBtn.style.cursor = proceedBtn.disabled ? 'not-allowed' : 'pointer';
 }

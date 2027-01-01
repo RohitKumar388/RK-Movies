@@ -4,7 +4,7 @@
 
 
 // ============================================
-// Latest movies — updated 31 Dec 2026
+// Latest movies — updated 1 Jan 2027
 // Daily update process runs until Sunday 3 Jan 2027.
 // Banner/poster use the official YouTube trailer thumbnail;
 // trailer links point to the official studio channels.
@@ -72,11 +72,11 @@ const latestMovies = [
         poster: 'https://i.ytimg.com/vi/gEAcPM_d3kw/maxresdefault.jpg',
         thumbnail: 'https://i.ytimg.com/vi/gEAcPM_d3kw/maxresdefault.jpg',
         banner: 'https://i.ytimg.com/vi/gEAcPM_d3kw/maxresdefault.jpg',
-        rating: null, genres: ['Action', 'Drama', 'Thriller'], duration: 0, year: 2027,
+        rating: null, genres: ['Action', 'Drama', 'Thriller'], duration: 149, year: 2027,
         language: ['Hindi', 'Telugu', 'Tamil', 'Kannada', 'Malayalam'],
         synopsis: 'Rashmika Mandanna plays a Gond tribal woman who will go to any length to find her missing father.',
-        cast: ['Rashmika Mandanna', 'Samuthirakani', 'Shiva Kandukuri'],
-        status: 'upcoming',
+        cast: ['Rashmika Mandanna', 'Samuthirakani', 'Shiva Kandukuri', 'Easwari Rao', 'Rao Ramesh'],
+        status: 'now-showing',
         trailer: 'https://www.youtube.com/embed/gEAcPM_d3kw',
         trailerUrl: 'https://www.youtube.com/watch?v=gEAcPM_d3kw',
         releaseDate: '1 Jan 2027'
@@ -86,13 +86,27 @@ const latestMovies = [
         poster: 'https://i.ytimg.com/vi/S8wV2RQeNJ0/maxresdefault.jpg',
         thumbnail: 'https://i.ytimg.com/vi/S8wV2RQeNJ0/maxresdefault.jpg',
         banner: 'https://i.ytimg.com/vi/S8wV2RQeNJ0/maxresdefault.jpg',
-        rating: null, genres: ['Comedy', 'Drama'], duration: 0, year: 2027,
+        rating: null, genres: ['Comedy', 'Drama'], duration: 163, year: 2027,
         language: ['Marathi'],
         synopsis: 'Hemant Dhome flips the franchise: this time eight men head off on a Sri Lanka trip, with the familiar Jhimma women joining the journey.',
         cast: ['Siddharth Chandekar', 'Amey Wagh', 'Hemant Dhome', 'Suhas Joshi', 'Sayali Sanjeev', 'Kshitee Jog'],
-        status: 'upcoming',
+        status: 'now-showing',
         trailer: 'https://www.youtube.com/embed/S8wV2RQeNJ0',
         trailerUrl: 'https://www.youtube.com/watch?v=S8wV2RQeNJ0',
+        releaseDate: '1 Jan 2027'
+    },
+    {
+        id: 'father-2027', title: 'Father',
+        poster: 'https://i.ytimg.com/vi/OsJoF2_Kvfk/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/OsJoF2_Kvfk/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/OsJoF2_Kvfk/maxresdefault.jpg',
+        rating: null, genres: ['Drama', 'Family'], duration: 131, year: 2027,
+        language: ['Kannada', 'Hindi', 'Tamil', 'Telugu', 'Malayalam'],
+        synopsis: 'A Kannada family drama about a father and son, and the generational differences and emotional bond between them.',
+        cast: ['Darling Krishna', 'Prakash Raj', 'Amrutha Iyengar', 'Nagabhushana'],
+        status: 'now-showing',
+        trailer: 'https://www.youtube.com/embed/OsJoF2_Kvfk',
+        trailerUrl: 'https://www.youtube.com/watch?v=OsJoF2_Kvfk',
         releaseDate: '1 Jan 2027'
     },
     {
