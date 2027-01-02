@@ -2821,3 +2821,34 @@ body {
         min-width: 0;
     }
 }
+
+/* ============================================
+   Smooth carousel scrolling (2 Jan 2027)
+   Remove scroll jank on phones: no mandatory
+   snap fighting the finger, no smooth-scroll
+   lag, lighter shadows, GPU-composited cards.
+   ============================================ */
+.movie-carousel {
+    scroll-behavior: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+.movie-carousel::-webkit-scrollbar { display: none; }
+.movie-carousel .movie-card {
+    transition: transform 0.2s ease;
+    transform: translateZ(0);
+    will-change: transform;
+}
+.movie-poster img { transform: translateZ(0); }
+@media (max-width: 768px) {
+    .movie-carousel .movie-card {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .movie-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .movie-carousel { scroll-behavior: auto; }
+    .movie-carousel .movie-card { transition: none; }
+}

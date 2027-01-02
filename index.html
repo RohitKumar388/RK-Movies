@@ -24,7 +24,7 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"RK Movies","url":"https://rohitkumar388.github.io/RK-Movies/","description":"Latest movies, official trailers and online ticket booking for Pune cinemas."}
     </script>
-    <link rel="stylesheet" href="styles.css?v=20270102b">
+    <link rel="stylesheet" href="styles.css?v=20270102c">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="movies.js"></script>
     <script src="navigation.js"></script>
@@ -326,7 +326,7 @@
                 : [m.duration ? m.duration + ' min' : '', (m.language||[]).slice(0,2).join(', ')].filter(Boolean).join(' \u2022 ');
             return `<article class="movie-card">
                 <div class="movie-poster">
-                    <img src="${m.thumbnail}" alt="${m.title} poster" loading="lazy" decoding="async"
+                    <img src="${(m.thumbnail||'').replace('maxresdefault','hqdefault')}" alt="${m.title} poster" loading="lazy" decoding="async"
                          onerror="this.onerror=null;this.src='rk.png'">
                     <div class="rating-badge${upcoming?' coming-soon':''}">${badge}</div>
                     <div class="genre-tags">${(m.genres||[]).map(g=>`<span class="tag">${g}</span>`).join('')}</div>
