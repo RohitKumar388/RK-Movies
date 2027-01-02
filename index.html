@@ -6,6 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RK Movies - Book Your Tickets Online</title>
     <meta name="description" content="RK Movies — latest movies, official trailers, banners and online ticket booking for Pune cinemas. Updated daily.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f0f1a">
+    <link rel="canonical" href="https://rohitkumar388.github.io/RK-Movies/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RK Movies">
+    <meta property="og:title" content="RK Movies - Book Your Tickets Online">
+    <meta property="og:description" content="Latest movies, official trailers and online ticket booking for Pune cinemas.">
+    <meta property="og:url" content="https://rohitkumar388.github.io/RK-Movies/">
+    <meta property="og:image" content="https://i.ytimg.com/vi/lb8FebGKTIg/maxresdefault.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RK Movies - Book Your Tickets Online">
+    <meta name="twitter:description" content="Latest movies, official trailers and online ticket booking for Pune cinemas.">
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/lb8FebGKTIg/maxresdefault.jpg">
+    <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"RK Movies","url":"https://rohitkumar388.github.io/RK-Movies/","description":"Latest movies, official trailers and online ticket booking for Pune cinemas."}
+    </script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="movies.js"></script>
@@ -66,7 +84,7 @@
     <main id="mainContent">
     <!-- Hero Section: rotating latest-movie banner -->
     <section class="hero hero-banner" id="heroBanner" aria-label="Featured movie">
-        <img class="hero-banner-img" id="heroBannerImg" src="" alt="">
+        <img class="hero-banner-img" id="heroBannerImg" src="" alt="" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='rk.png'">
         <div class="hero-banner-overlay">
             <p class="hero-kicker" id="heroKicker">Now Showing</p>
             <h1 class="hero-title" id="heroTitle">RK Movies</h1>
@@ -308,7 +326,7 @@
                 : [m.duration ? m.duration + ' min' : '', (m.language||[]).slice(0,2).join(', ')].filter(Boolean).join(' \u2022 ');
             return `<article class="movie-card">
                 <div class="movie-poster">
-                    <img src="${m.thumbnail}" alt="${m.title} poster" loading="lazy"
+                    <img src="${m.thumbnail}" alt="${m.title} poster" loading="lazy" decoding="async"
                          onerror="this.onerror=null;this.src='rk.png'">
                     <div class="rating-badge${upcoming?' coming-soon':''}">${badge}</div>
                     <div class="genre-tags">${(m.genres||[]).map(g=>`<span class="tag">${g}</span>`).join('')}</div>

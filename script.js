@@ -340,7 +340,7 @@ function createBookingCard(booking, type) {
     return `
         <div class="booking-card">
             <div class="booking-poster">
-                <img src="${movie.thumbnail}" alt="${movie.title}">
+                <img src="${movie.thumbnail}" alt="${movie.title} poster" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='rk.png'">
             </div>
             <div class="booking-details">
                 <h3>${movie.title}</h3>

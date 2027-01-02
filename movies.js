@@ -4,7 +4,7 @@
 
 
 // ============================================
-// Latest movies — updated 1 Jan 2027
+// Latest movies — updated 2 Jan 2027
 // Daily update process runs until Sunday 3 Jan 2027.
 // Banner/poster use the official YouTube trailer thumbnail;
 // trailer links point to the official studio channels.
@@ -114,7 +114,7 @@ const latestMovies = [
         poster: 'https://i.ytimg.com/vi/lb8FebGKTIg/maxresdefault.jpg',
         thumbnail: 'https://i.ytimg.com/vi/lb8FebGKTIg/maxresdefault.jpg',
         banner: 'https://i.ytimg.com/vi/lb8FebGKTIg/maxresdefault.jpg',
-        rating: null, genres: ['Comedy', 'Action'], duration: 0, year: 2027,
+        rating: null, genres: ['Comedy', 'Action'], duration: 160, year: 2027,
         language: ['Hindi'],
         synopsis: 'Rohit Shetty\u2019s gang returns with Akshay Kumar joining the madness in a horror-comedy twist.',
         cast: ['Ajay Devgn', 'Akshay Kumar', 'Arshad Warsi', 'Tusshar Kapoor', 'Kunal Kemmu'],
@@ -136,6 +136,20 @@ const latestMovies = [
         trailer: 'https://www.youtube.com/embed/NqsjtaBtVPg',
         trailerUrl: 'https://www.youtube.com/watch?v=NqsjtaBtVPg',
         releaseDate: '8 Jan 2027'
+    },
+    {
+        id: 'kaaka', title: 'Kaaka',
+        poster: 'https://i.ytimg.com/vi/qJQU9mZugZM/maxresdefault.jpg',
+        thumbnail: 'https://i.ytimg.com/vi/qJQU9mZugZM/maxresdefault.jpg',
+        banner: 'https://i.ytimg.com/vi/qJQU9mZugZM/maxresdefault.jpg',
+        rating: null, genres: ['Action', 'Drama'], duration: 0, year: 2027,
+        language: ['Telugu'],
+        synopsis: 'Megastar Chiranjeevi plays K. Satyam in Bobby Kolli\u2019s Sankranthi action drama, facing Anurag Kashyap as Anwar Malik. Official title glimpse out; full trailer awaited.',
+        cast: ['Chiranjeevi', 'Anurag Kashyap', 'Anaswara Rajan', 'Nivetha Pethuraj', 'Sunil'],
+        status: 'upcoming',
+        trailer: 'https://www.youtube.com/embed/qJQU9mZugZM',
+        trailerUrl: 'https://www.youtube.com/watch?v=qJQU9mZugZM',
+        releaseDate: '13 Jan 2027'
     },
     {
         id: 'tairaki', title: 'Tairaki',
