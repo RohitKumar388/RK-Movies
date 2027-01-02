@@ -2798,3 +2798,26 @@ body {
     .video-modal-content { width: 96%; }
     .video-modal-close { top: -44px; min-width: 44px; min-height: 44px; }
 }
+
+/* ============================================
+   Movie carousel card fix (2 Jan 2027)
+   Cards must keep a fixed width inside the
+   horizontal carousel; without flex-basis
+   they shrink into narrow strips on mobile.
+   ============================================ */
+.movie-carousel { scroll-snap-type: x mandatory; }
+.movie-carousel .movie-card {
+    flex: 0 0 220px;
+    width: 220px;
+    min-width: 220px;
+    scroll-snap-align: start;
+}
+@media (max-width: 480px) {
+    .movie-carousel { gap: 1rem; }
+    .movie-carousel .movie-card {
+        flex: 0 0 72vw;
+        width: 72vw;
+        max-width: 280px;
+        min-width: 0;
+    }
+}
