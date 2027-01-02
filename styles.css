@@ -2807,7 +2807,7 @@ body {
    ============================================ */
 .movie-carousel { scroll-snap-type: x mandatory; }
 .movie-carousel .movie-card {
-    flex: 0 0 220px;
+    flex: 0 0 220px !important;
     width: 220px;
     min-width: 220px;
     scroll-snap-align: start;
@@ -2815,7 +2815,7 @@ body {
 @media (max-width: 480px) {
     .movie-carousel { gap: 1rem; }
     .movie-carousel .movie-card {
-        flex: 0 0 72vw;
+        flex: 0 0 72vw !important;
         width: 72vw;
         max-width: 280px;
         min-width: 0;
